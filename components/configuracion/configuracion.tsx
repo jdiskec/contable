@@ -15,8 +15,12 @@ import {
     Settings,
     FileCheck,
     AlertCircle,
-    Check
+    Check,
+    RotateCcw,
+    DatabaseZap,
+    Bug
 } from "lucide-react"
+import { reinicioTotalSistema } from "../funciones/funciones"
 
 /**
  * Componente de Configuración Avanzada y Control Administrativo.
@@ -230,6 +234,39 @@ export function ConfiguracionPanel() {
                             </div>
                         </CardContent>
                     </Card>
+                </div>
+            </div>
+
+            {/* Zona de Desarrollo / Reset Total (Solo Admin) */}
+            <div className="mt-12 p-8 rounded-3xl bg-slate-200/50 dark:bg-slate-800/50 border-2 border-dashed border-slate-300 dark:border-slate-700">
+                <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div className="flex items-start gap-4">
+                        <div className="p-3 bg-red-100 dark:bg-red-900/30 rounded-2xl text-red-600">
+                            <Bug className="h-8 w-8" />
+                        </div>
+                        <div className="space-y-1">
+                            <h3 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">Zona de Desarrollo</h3>
+                            <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md">
+                                Esta acción eliminará <strong>TODOS</strong> los datos de facturas, inventario, clientes y proveedores de forma permanente. Use esto solo para realizar pruebas limpias.
+                            </p>
+                        </div>
+                    </div>
+
+                    <Button
+                        variant="destructive"
+                        size="lg"
+                        className="bg-red-600 hover:bg-red-700 text-white font-black px-10 h-16 rounded-2xl shadow-xl shadow-red-500/20 gap-3 animate-pulse hover:animate-none"
+                        onClick={() => {
+                            if (confirm("🚨 ¡ADVERTENCIA CRÍTICA! 🚨\n\n¿Está absolutamente seguro de que desea REINICIAR TODO EL SISTEMA?\n\nEsto borrará permanentemente facturas, clientes, productos y proveedores. Esta acción NO se puede deshacer.")) {
+                                if (confirm("¿Confirmación final? El sistema se recargará y todos los datos serán eliminados.")) {
+                                    reinicioTotalSistema();
+                                }
+                            }
+                        }}
+                    >
+                        <DatabaseZap className="h-6 w-6" />
+                        REINICIAR TODA LA INFORMACIÓN
+                    </Button>
                 </div>
             </div>
         </div>

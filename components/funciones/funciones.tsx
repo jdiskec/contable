@@ -438,3 +438,30 @@ export function useCrearFactura() {
     guardarFactura
   };
 }
+
+/**
+ * REINICIO TOTAL DEL SISTEMA (Factory Reset)
+ * Borra toda la información persistida en LocalStorage relacionada con la aplicación
+ * para permitir realizar pruebas limpias desde cero.
+ */
+export function reinicioTotalSistema() {
+  if (typeof window === "undefined") return;
+
+  const clavesABorrar = [
+    "facturacion_clientes",
+    "facturacion_facturas",
+    "facturacion_anticipos",
+    "facturacion_proveedores",
+    "facturacion_compras",
+    "productos_inventario",
+    "seguridad_usuarios",
+    "seguridad_session",
+    "gestion_permisos_solicitudes",
+    "kardex_inventario" // Corregido
+  ];
+
+  clavesABorrar.forEach(key => localStorage.removeItem(key));
+
+  // Recargar la página para limpiar estados de React
+  window.location.reload();
+}

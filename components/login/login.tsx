@@ -30,6 +30,14 @@ export function Login({ onLoginSuccess, onGoRegister, onGoRecover }: LoginProps)
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState("")
   const [showGoogleSelector, setShowGoogleSelector] = useState(false)
+  const [appLogo, setAppLogo] = useState<string | null>(null)
+
+  useState(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("app_logo_config")
+      if (saved) setAppLogo(saved)
+    }
+  })
 
   const mockAccounts = [
     { name: "Juan Pérez", email: "juan.perez@gmail.com", image: "https://api.dicebear.com/7.x/avataaars/svg?seed=Juan" },
@@ -121,7 +129,11 @@ export function Login({ onLoginSuccess, onGoRegister, onGoRecover }: LoginProps)
             <div className="flex justify-center mb-4">
               <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-purple-600 to-blue-600 p-0.5 shadow-lg shadow-purple-500/20">
                 <div className="w-full h-full rounded-full bg-[#0f172a] flex items-center justify-center overflow-hidden">
-                  <img src="/medusa-neon.png" alt="Logo" className="w-12 h-12 object-contain" />
+                  {appLogo ? (
+                    <img src={appLogo} alt="Logo" className="w-full h-full object-contain p-2" />
+                  ) : (
+                    <img src="/medusa-neon.png" alt="Logo" className="w-12 h-12 object-contain" />
+                  )}
                 </div>
               </div>
             </div>
